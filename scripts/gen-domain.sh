@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generate the glossary block of skills/divergent/references/domain.md
-# from the "Product objects" table of the Divergent glossary (VOCABULARY.md).
+# from the product tables of the Divergent glossary (VOCABULARY.md).
 #
 # Usage:
 #   scripts/gen-domain.sh <path-to-VOCABULARY.md>          write the block
@@ -14,17 +14,24 @@ src="${1:?usage: gen-domain.sh <VOCABULARY.md> [--check]}"
 mode="${2:-write}"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 dest="$here/skills/divergent/references/domain.md"
-begin='<!-- BEGIN GENERATED: product objects -->'
-end='<!-- END GENERATED: product objects -->'
+begin='<!-- BEGIN GENERATED: glossary -->'
+end='<!-- END GENERATED: glossary -->'
 
-# 1. Take the "## Product objects" section, table rows only.
+# 1. Take the table rows of "## Product objects" and of "## Decision space, Library
+#    and requests", and the Decision row of "## Work" (its product meaning only).
 # 2. Remove internal references: decision-record numbers, "(a WorkOS user)",
-#    and any sentence about the internal build factory.
-block="$(awk '/^## Product objects/{on=1; next} /^## /{on=0} on && /^\|/' "$src" \
-  | sed -E \
+#    any sentence about the internal build factory, and "the founder" (say "a person").
+rows() { awk -v h="$1" 'index($0, h) == 1 {on=1; next} /^## /{on=0} on && /^\|/' "$src"; }
+block="$( {
+    rows '## Product objects'
+    rows '## Decision space, Library and requests' | tail -n +3
+    rows '## Work' | grep '^| \*\*Decision\*\* |' \
+      | sed -E 's/\| Not a state\.[^|]*On an idea, a decision/| On an idea, a decision/'
+  } | sed -E \
       -e 's/ ?\(ADR [0-9]+\)//g' \
       -e 's/ \(a WorkOS user\)//g' \
-      -e 's/ In the factory only,[^|]*\|/ |/g')"
+      -e 's/ In the factory only,[^|]*\|/ |/g' \
+      -e 's/the founder gives/a person gives/g')"
 
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT

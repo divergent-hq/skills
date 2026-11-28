@@ -44,7 +44,7 @@ Versions use the format `X.XX.XXX`, for example `0.01.000`. The current version 
 
 ## Maintainers
 
-`skills/divergent/references/domain.md` holds a block generated from the Divergent product glossary. Regenerate it with `scripts/gen-domain.sh <glossary file>`. Check it with `--check`.
+`skills/divergent/references/domain.md` holds a block generated from the Divergent product glossary (VOCABULARY.md: Product objects; Decision space, Library and requests; the Decision row). Regenerate it with `scripts/gen-domain.sh <glossary file>`. Check it with `--check`.
 
 ## Licence
 
