@@ -7,6 +7,14 @@ description: "Use before every raise_decision, propose_round or revise_decision 
 
 A person answers a decision in seconds. Write it so that "accept" is a safe answer.
 
+This skill replaces the `decision-writing` skill that some tool descriptions name. When a tool says "read `decision-writing`", read this skill.
+
+## Which tools
+
+- Use `propose_round` to raise a round of decisions. Use `raise_decision` to add one decision to the idea's next round.
+- Do not use `create_round`, `open_round` or `lab_inbox` for decisions. They belong to Lab rounds, a different feature. `capabilities.agent_contract` names them for Lab work only.
+  Why: a decision raised through the Lab tools does not become a decision with answers and a job.
+
 ## Plan the round first
 
 Work back from the unit of work. Read the idea (`get_idea`), the play attached to it (`get_play`), its rules and decision points, and what the person said. Find each place where the work is ambiguous. Each such place is a decision.
@@ -63,7 +71,7 @@ The MCP refuses a decision without `question`, `recommendation`, `why` and `if_a
 
 ## After you raise
 
-- Send the person the link that the tool returned.
+- Send the person the link to each decision. `propose_round` returns no link. Build it: `public_url` from `capabilities`, then `/app#/idea/<idea code>/decisions/R<n>-D<m>`. For example, R1·D2 of ACME-6 is `/app#/idea/ACME-6/decisions/R1-D2`.
 - The person can ask "why?" on a decision. Reply with `reply_to_ask`. To change your recommendation, use `revise_decision`. Revise your own card. Do not raise a second card for the same question.
 - A comment or an inline edit is a Modify. Read it with `get_decision` and act on the before and after text.
 - When you work under a job and must wait for the answer, use `wait_on_decision` (see `divergent-jobs`).

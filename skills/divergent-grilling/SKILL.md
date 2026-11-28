@@ -39,6 +39,6 @@ The session is done when the frontier is empty: every branch of the design tree 
   Why: a question the user already answered in Divergent is a question you could look up.
 - **Record each settled decision.** After each round, record the answers on the idea. Raise each decision with `propose_round`, then close it with `answer_decision` and `relay` {quote, said_at}, with the user's own words. When no idea exists yet, make the project and the idea first (`create_project`, `create_idea`).
   Why: Divergent is the source of truth for decisions. A grilling that lives only in the chat is lost when the chat ends.
-- **The round can run in Divergent.** When the user wants to answer in Divergent, send the round with `propose_round` and give them the link. Follow `divergent-decisions` for each question: one thing per decision, at most 3 options, each option its full text.
+- **The round can run in Divergent.** When the user wants to answer in Divergent, send the round with `propose_round` and give them the link to each decision (see `divergent-decisions`). Follow `divergent-decisions` for each question: one thing per decision, at most 3 options, each option its full text.
 - **A fact is not a decision.** When a fact settles a question, write the fact and its source in `context`. Do not raise it as a decision.
   Why: the user decides. The user does not confirm facts you found.

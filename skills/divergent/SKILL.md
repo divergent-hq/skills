@@ -15,14 +15,16 @@ Load this skill first. Then load the skill for your task (see "Which skill next"
    Why: every write is scoped to that workspace and those modules. A write outside them is refused.
 2. Call `capabilities`. Read `actions`, `unavailable` and `upload_url`.
    Why: `unavailable` lists what only a person can do. Do not try those actions. Ask the person.
-3. Declare your model once. Send `session` (your chat or session id) and `environment` (where you run: server, laptop, cloud) on every tool that takes them. Start `session` with your model name, for example `deepseek-v4.1-flash/chat-8f2c`.
-   Why: the person must see which agent and which model made each change, so they can trust it or undo it. When the MCP adds a model field, use that field.
+3. Declare your model. No tool has a model field yet. Three tools take `session` and `environment`: `take_job`, `raise_decision` and `create_reference`. On those three tools only, send `session` as your model name, a slash and your chat id (for example `deepseek-v4.1-flash/chat-8f2c`), and `environment` as where you run (server, laptop, cloud).
+   Why: the person must see which agent and which model made each change, so they can trust it or undo it. Other tools, `propose_round` too, do not take `session`. Do not add it to them.
 
 ## Divergent is the source of truth for decisions
 
 A decision made anywhere goes into Divergent. This includes a decision in a chat, in a terminal or in a voice note.
 
-- Find the project and the idea that the decision belongs to (`list_projects`, `list_ideas`). If none exists, make them (`create_project`, `create_idea`).
+- Find the project and the idea that the decision belongs to (`list_projects`, `list_ideas`). If none exists, make them (`create_project`, `create_idea`). Keep the ids that the create calls return.
+- `list_ideas` returns one page (50 by default). When the answer has `next_cursor`, send it as `cursor` to read the next page, or filter with `project_id`. A new idea may not be on the first page.
+- `get_idea` can show `project_id` as null. To know an idea's project, use the `project_id` from `create_idea`, or `list_ideas` with `project_id`.
 - Record the decision on that idea. When the person already answered in chat, raise the decision and close it with `answer_decision` and `relay` {quote, said_at}. The quote is the person's own words.
 - Showing the decision to the person in Divergent is optional when they already answered.
 
@@ -42,7 +44,7 @@ Why: one word has one meaning. When you use the person's words for Divergent obj
   Why: an agent with no view moves the work back to the person.
 - Ask every question that you can ask now, in one round. Do not ask one question at a time.
   Why: the person answers in one pass and returns to their work.
-- Give the link. When you ask the person to look at something, send the `founder_url` or the link that the tool returned.
+- Give the link. When a tool returns a link (`founder_url`, `link`), send it. For a decision, build the link yourself: `public_url` from `capabilities`, then `/app#/idea/<idea code>/decisions/R<n>-D<m>`. The idea code is the code that `get_idea` shows (for example `ACME-6`). Do not promise a link that you did not build or receive.
   Why: the person must not search for it.
 - Say what you did, with its link. Do not describe a plan as if it is done.
   Why: the person checks results, not intentions.

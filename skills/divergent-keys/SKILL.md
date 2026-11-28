@@ -19,7 +19,7 @@ Divergent stores vendor keys encrypted. Agents use a stored key through Divergen
 
 ## Hand over a key
 
-1. The person starts the import in Divergent ("Import from my agent"). Divergent makes a request for you, of kind `integration_import`. Find it with `list_requests` and read its `request_id`.
+1. The person starts the import in Divergent ("Import from my agent"). Divergent makes a request for you. Find it with `list_requests`. The result does not show the request's kind. Look for a request whose text names a key, an integration or a vendor. Read its `request_id`. When no request matches, or you are not sure which one it is, ask the person. Do not guess.
 2. Find the key locally. Check the environment variable or the file the person named. Check that the value is not empty. Do not show the value.
 3. Call `submit_integration_key` with `request_id` and `key`. The request is good for one use and 10 minutes.
 4. Report the result without the key: the integration, the detected account and what the key can do.

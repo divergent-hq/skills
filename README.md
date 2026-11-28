@@ -20,7 +20,7 @@ The skills use the [Agent Skills](https://agentskills.io) format: one folder per
 
 ## Install
 
-Connect your agent to the Divergent MCP first. Then clone this repository and run the script for your client. Each script copies `skills/` into the client's skills folder and writes the pack version into each skill as `.divergent-version`. An older copy moves to `.divergent-backup/` in the same folder.
+Connect your agent to the Divergent MCP first. The MCP address is in your Divergent workspace, under Settings > Agents. Add it to your client as a remote (HTTP) MCP server, as your client's MCP docs say. Then clone this repository and run the script for your client. Each script copies `skills/` into the client's skills folder and writes the pack version into each skill as `.divergent-version`. An older copy moves to `.divergent-backup/` in the same folder.
 
 ```sh
 git clone https://github.com/divergent-hq/skills divergent-skills

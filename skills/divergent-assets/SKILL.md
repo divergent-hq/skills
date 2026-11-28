@@ -11,20 +11,21 @@ Files live on records. A file on a record is an asset. Its stored file is an art
 
 First pick the record that the file belongs to (an idea, a reference). Then:
 
-- **Small file** (under `inline_limit_bytes` in `capabilities`): `attach_file` with `record_id`, `filename`, `base64_content` and a new `request_id`.
-- **Large file** (up to `upload_limit_bytes`): send the raw bytes with an HTTP POST to `upload_url` from `capabilities`. Put the record id and the file name into the URL. Send the bearer token of your MCP connection in the `Authorization` header and a new id in `x-request-id`:
+- **Up to `inline_limit_bytes`** (in `capabilities`): use `attach_file` with `record_id`, `filename`, `base64_content` and a new `request_id`.
+- **Larger files: ask the person.** Tell them the file name and size, and ask them to upload it in Divergent. Then read the file's id with `get_idea` (its latest assets).
+  Why: a large file goes by HTTP POST to `upload_url`, and that call needs the bearer token of your MCP connection. Most agents cannot read that token. Use the HTTP path only when the person gives you a token route.
+- The answer of an upload has `id` and `kind: "artifact"`. That `id` is the artifact id. Use it as `artifact_id` in decision options and outcomes.
+  Why: the person sees the file itself in the card, not a description of it.
 
-  ```sh
-  curl --fail -X POST \
-    -H "Authorization: Bearer $DIVERGENT_TOKEN" \
-    -H "x-request-id: $(uuidgen)" \
-    --data-binary @render.mp4 \
-    "<upload_url with {record_id} and {filename} filled in>"
-  ```
+### The HTTP upload, when you have a token
 
-  Read the token from the environment or a file. Never write it into the command text (see `divergent-keys`).
-- Keep the `artifact_id` from the answer. Use it in decision options and outcomes.
-- Why: the person sees the file itself in the card, not a description of it.
+`upload_url` is a template: `<host>/uploads/{record_id}?filename={filename}`. The record id replaces `{record_id}` in the path. The file name, URL-encoded, replaces `{filename}` in the query. Use the host exactly as `upload_url` gives it. For example, for record `0193ab` and the file `cover a.png`:
+
+```
+<host>/uploads/0193ab?filename=cover%20a.png
+```
+
+POST the raw bytes. Send the token in the `Authorization: Bearer` header and a new id in `x-request-id`. Read the token from where it is stored. Never write it into the command text (see `divergent-keys`).
 
 ## Upload a library of files
 
