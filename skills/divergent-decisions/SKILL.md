@@ -26,6 +26,10 @@ Work back from the unit of work. Read the idea (`get_idea`), the play attached t
 - **One decision decides one thing.** Three platform captions are three decisions (D1 Instagram, D2 TikTok, D3 YouTube) in the same round. They are not three parts of one option.
   Why: the person can accept one and change another. One large card hides that choice.
 - Before you raise a decision, look for the same question in the past (`search_decisions`). Do not ask again what the person already decided.
+- **Raise the fewest decisions: only the ones the person alone can make.** Decide the rest yourself under the play's rules.
+  Why: each decision costs the person a visit. A queue of decisions they did not need to see buries the ones they do.
+- **Keep one open round per idea.** Open the next round only after the person answers the round it depends on.
+- **Never raise a QA finding as a decision.** Fix it, or report it in your answer.
 
 - When the idea has a play, its decision points decide what you ask. To design a play's decision points, load `divergent-play-design`.
 
@@ -77,6 +81,11 @@ The MCP refuses a decision without `question`, `recommendation`, `why` and `if_a
 - The person can ask "why?" on a decision. Reply with `reply_to_ask`. To change your recommendation, use `revise_decision`. Revise your own card. Do not raise a second card for the same question.
 - A comment or an inline edit is a Modify. Read it with `get_decision` and act on the before and after text.
 - When you work under a job and must wait for the answer, use `wait_on_decision` (see `divergent-jobs`).
+- **When a new round replaces decisions you raised, name them in `supersedes`.** Give each decision of the new `propose_round` the codes of the earlier open decisions it replaces: `supersedes: ["R1·D2 of ACME-6"]`. Each one closes as superseded by the new decision in the same call. Never leave the old round open.
+  Why: an old decision that stays open waits on the person for an answer that no longer matters.
+  You can supersede only decisions you raised (`not_raised_by_you`). One refused entry refuses the whole call: nothing closes and no round opens.
+- **When a decision you raised is no longer needed and no new round replaces it, ask the person.** On their words, drop it with `answer_decision` `answer: "drop"`, a `reason`, the `relay` of their words and `new_options: false`.
+  Why: a drop without `new_options: false` makes a job to find new options.
 - Accept a decision yourself only under a guidance rule of the play (`answer_decision` with `guidance_rule`). Otherwise the person answers.
   Why: the play says what an agent may decide. Everything else is the person's decision.
 

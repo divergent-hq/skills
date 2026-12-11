@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.02.001 (11 Dec 2026)
+
+- `divergent-decisions`: name the decisions a new round replaces in `supersedes` on `propose_round`; drop a decision that is no longer needed with `new_options: false` on the person's words; raise only what the person alone can decide; one open round per idea; never raise a QA finding as a decision (DIV-1796).
+
 ## 0.02.000 (11 Dec 2026)
 
 - `divergent-play-design` (new): design a play or a playbook. Start from the job and the output, find the dependency chain, keep only the decision points the person must own, put everything else in `agent_decides`, rounds by dependency level with one round open at a time, series choices once per series, the learnings loop. Worked example: the Decision Framework video play (Direction, The cut).
