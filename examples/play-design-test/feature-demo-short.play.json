@@ -1,0 +1,29 @@
+{
+  "spec_version": 1,
+  "overview_md": "Job: one short screen-recorded demo of one product feature. Output: a 9:16 video under 45 seconds, ready for the publish desk. Built from divergent-play-design only (DIV-1797 acceptance test). Series choices (visual style, voice, end card, call to action) are play rules, asked once per series.",
+  "play_rules": [
+    "Series: the visual style, the voice, the end card and the call to action come from the series rules. Never ask them per video.",
+    "A QA finding is never a decision. Fix it or log it."
+  ],
+  "bindings": [],
+  "steps": [
+    { "id": "brief", "title": "Brief", "instructions": "Read the idea, the series rules, get_series_playbook and past answers (search_decisions).", "rules": [], "runs_on": null, "owner": "agent", "decision_point": null, "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": [] },
+    { "id": "promise", "title": "The promise", "instructions": "Write 3 one-line outcomes the viewer gets from the feature.", "rules": [], "runs_on": null, "owner": "agent",
+      "decision_point": { "id": "promise", "question": "Which outcome does the demo promise?", "options": 3, "format": "text", "depends_on": [], "reopens_on_reject": ["hook"], "ask": true, "repeat": "once", "repeat_over": null },
+      "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["The wording of each promise option"] },
+    { "id": "hook", "title": "Hook", "instructions": "Write 3 hooks from the series hook bank, each for the feature's problem.", "rules": [], "runs_on": null, "owner": "agent",
+      "decision_point": { "id": "hook", "question": "Which hook opens the demo?", "options": 3, "format": "text", "depends_on": [], "reopens_on_reject": [], "ask": true, "repeat": "once", "repeat_over": null },
+      "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["The wording of each hook option"] },
+    { "id": "record", "title": "Screen recording", "instructions": "Record the feature on the demo workspace.", "rules": ["Use only demo data."], "runs_on": null, "owner": "agent", "decision_point": null, "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["The click path: the shortest path that shows the promise", "The demo data"] },
+    { "id": "script", "title": "Voice-over script", "instructions": "Write the middle between the hook and the promise.", "rules": [], "runs_on": null, "owner": "agent", "decision_point": null, "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["The beats, the wording and the pacing, under the series script rules"] },
+    { "id": "edit", "title": "Edit and render", "instructions": "Cut the recording to the script and render.", "rules": [], "runs_on": null, "owner": "agent", "decision_point": null, "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["Zooms and highlights on each click", "The cuts", "The music inside the series style", "The on-screen captions"] },
+    { "id": "qa", "title": "QA", "instructions": "Check the render against the rules.", "rules": [], "runs_on": null, "owner": "agent", "decision_point": null, "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["Fix every finding"] },
+    { "id": "handoff", "title": "Caption and hand-off", "instructions": "Write the caption and hand the video to the publish play.", "rules": [], "runs_on": null, "owner": "agent", "decision_point": null, "binding": null, "kind": "task", "kind_version": 1, "notes": "", "agent_decides": ["The caption, under the caption rules. Posting belongs to the publish play"] }
+  ],
+  "edges": [
+    { "from": "brief", "to": "promise" }, { "from": "brief", "to": "hook" },
+    { "from": "promise", "to": "record" }, { "from": "hook", "to": "script" }, { "from": "record", "to": "script" },
+    { "from": "script", "to": "edit" }, { "from": "edit", "to": "qa" }, { "from": "qa", "to": "handoff" }
+  ],
+  "final_check": { "question": "Are you happy with this output?", "locked": true }
+}

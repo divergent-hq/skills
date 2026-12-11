@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.02.000 (11 Dec 2026)
+
+- `divergent-play-design` (new): design a play or a playbook. Start from the job and the output, find the dependency chain, keep only the decision points the person must own, put everything else in `agent_decides`, rounds by dependency level with one round open at a time, series choices once per series, the learnings loop. Worked example: the Decision Framework video play (Direction, The cut).
+- `divergent`: the router sends "create a play" and "create a playbook" to `divergent-play-design`.
+- `divergent-plays`, `divergent-decisions`: one line each that points to `divergent-play-design`.
+
 ## 0.01.000 (28 Nov 2026)
 
 First version.
