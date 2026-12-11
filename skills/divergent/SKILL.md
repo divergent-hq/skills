@@ -69,5 +69,6 @@ Why: one word has one meaning. When you use the person's words for Divergent obj
 | Stress-test a plan or an idea with the person | `divergent-grilling` |
 | Take, do and finish work from the job queue | `divergent-jobs` |
 | Follow a play: its steps, its autonomy | `divergent-plays` |
+| Create or change a play or a playbook ("create a play", "create a playbook"): decision points, `agent_decides`, rounds, `save_playbook` links | `divergent-play-design` |
 | Upload local files, libraries or references | `divergent-assets` |
 | Give Divergent an API key | `divergent-keys` |

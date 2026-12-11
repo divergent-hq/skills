@@ -27,6 +27,8 @@ Work back from the unit of work. Read the idea (`get_idea`), the play attached t
   Why: the person can accept one and change another. One large card hides that choice.
 - Before you raise a decision, look for the same question in the past (`search_decisions`). Do not ask again what the person already decided.
 
+- When the idea has a play, its decision points decide what you ask. To design a play's decision points, load `divergent-play-design`.
+
 ## The four parts
 
 The MCP refuses a decision without `question`, `recommendation`, `why` and `if_accept`.

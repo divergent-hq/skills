@@ -7,6 +7,8 @@ description: "Use when an idea, project or goal in Divergent has a play attached
 
 A play is the person's way of doing a kind of work: ordered steps, guidance rules and learnings. A playbook is a collection of plays. The play decides how the work goes. You do the work.
 
+To create or change a play or a playbook, load `divergent-play-design`.
+
 ## Find the play
 
 - `list_plays` with `attached_to` (an idea, project or goal id) lists the plays that apply, with inherited ones. A play attached to a project applies to every idea in it.

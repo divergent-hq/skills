@@ -15,6 +15,7 @@ The skills use the [Agent Skills](https://agentskills.io) format: one folder per
 | `divergent-grilling` | You stress-test a plan or an idea with the person. |
 | `divergent-jobs` | You take, do and finish jobs, or set up job pickup on a timer. |
 | `divergent-plays` | You follow a play: its steps, its autonomy, when to ask. |
+| `divergent-play-design` | You create or change a play or a playbook: the minimum decision points, in dependency order. |
 | `divergent-assets` | You upload local files, libraries or references. |
 | `divergent-keys` | An API key must reach Divergent. |
 
